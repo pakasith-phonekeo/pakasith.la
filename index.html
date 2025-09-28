@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ແບບຟອມບັນທຶກການເຄື່ອນໄຫວ ວຽກພັກ-ວຽກລັດ ສົກປີ 2025-2026</title>
+    <meta name="description" content="Form for recording Party-State activities for 2025-2026">
+    <meta name="author" content="Activity Recording System">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Lao', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #6b73ff;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #5a67d8;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            background-color: #f8fafc;
+            transition: all 0.3s ease;
+            font-family: 'Noto Sans Lao', Arial, sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #6b73ff;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(107, 115, 255, 0.1);
+            transform: translateY(-1px);
+        }
+
+        select.form-control {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 12px center;
+            background-repeat: no-repeat;
+            background-size: 16px;
+            padding-right: 40px;
+        }
+
+        select.form-control option {
+            padding: 10px;
+            background-color: #ffffff;
+            color: #1a202c;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            font-family: 'Noto Sans Lao', Arial, sans-serif;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #6b73ff;
+            font-weight: 600;
+        }
+
+        .success-message {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .error-message {
+            display: none;
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ແບບຟອມບັນທຶກການເຄື່ອນໄຫວ ວຽກພັກ-ວຽກລັດ ສົກປີ 2025-2026</h1>
+        </div>
+
+        <form id="activityForm">
+            <div class="form-group">
+                <label class="form-label" for="party_state">ການເຄື່ອນໄຫວສາຍພັກ - ສາຍລັດ</label>
+                <select class="form-control" id="party_state" name="entry.1584852865" required>
+                    <option value="">-- ເລືອກ --</option>
+                    <option value="ການເຄື່ອນໄຫວວຽກພັກ">ການເຄື່ອນໄຫວວຽກພັກ</option>
+                    <option value="ການເຄື່ອນໄຫວວຽກລັດ">ການເຄື່ອນໄຫວວຽກລັດ</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="work_type">ສາຍວຽກງານ</label>
+                <select class="form-control" id="work_type" name="entry.156918710" required>
+                    <option value="">-- ເລືອກ --</option>
+                    <option value="ວຽກງານແນວຄິດ-ການເມືອງ">ວຽກງານແນວຄິດ-ການເມືອງ</option>
+                    <option value="ວຽກງານກົງຈັກການຈັດຕັ້ັງ, ພະນັກງານ ແລະ ປັບປຸງກໍ່ສ້າງພັກ">ວຽກງານກົງຈັກການຈັດຕັ້ັງ, ພະນັກງານ ແລະ ປັບປຸງກໍ່ສ້າງພັກ</option>
+                    <option value="ວຽກງານວິຊາສະເພາະ">ວຽກງານວິຊາສະເພາະ</option>
+                    <option value="ວຽກງານຕິດຕາມ, ກວດກາ">ວຽກງານຕິດຕາມ, ກວດກາ</option>
+                    <option value="ວຽກງານປ້ອງກັນຊາດ-ປ້ອງກັນຄວາມສະຫງົບ">ວຽກງານປ້ອງກັນຊາດ-ປ້ອງກັນຄວາມສະຫງົບ</option>
+                    <option value="ວຽກງານອົງການຈັດຕັ້ງມະຫາຊົນ">ວຽກງານອົງການຈັດຕັ້ງມະຫາຊົນ</option>
+                    <option value="ວຽກງານຮ່ວມມືກັບຕ່າງປະເທດ">ວຽກງານຮ່ວມມືກັບຕ່າງປະເທດ</option>
+                    <option value="ວຽກງານດ້ານອື່ນໆ">ວຽກງານດ້ານອື່ນໆ</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="activity_form">ຮູບແບບການເຄື່ອນໄຫວ</label>
+                <select class="form-control" id="activity_form" name="entry.1639038988" required>
+                    <option value="">-- ເລືອກ --</option>
+                    <option value="ຖືກແຕ່ງຕັ້ງຮັບຜິດຊອບ">ຖືກແຕ່ງຕັ້ງຮັບຜິດຊອບ</option>
+                    <option value="ເຂົ້າຮ່ວມກອງປະຊຸມ">ເຂົ້າຮ່ວມກອງປະຊຸມ</option>
+                    <option value="ເຂົ້າຮ່ວມການປະຕິບັດວຽກງານວິຊາການ">ເຂົ້າຮ່ວມການປະຕິບັດວຽກງານວິຊາການ</option>
+                    <option value="ເຂົ້າຮ່ວມໃນພິທີການຕ່າງໆ">ເຂົ້າຮ່ວມໃນພິທີການຕ່າງໆ</option>
+                    <option value="ການອອກແຮງງານ">ການອອກແຮງງານ</option>
+                    <option value="ການຮ່ວມຂະບວນການກິລາ">ການຮ່ວມຂະບວນການກິລາ</option>
+                    <option value="ເຂົ້າຮ່ວມໃນຮູບແບບອື່ນໆ">ເຂົ້າຮ່ວມໃນຮູບແບບອื່ນໆ</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="date_appointed">ວັນທີເຂົ້າຮ່ວມ ຫລື ແຕ່ງຕັ້ງ (ບອກເລກທີເອກະສານ - ຖ້າມີ)</label>
+                <input type="text" class="form-control" id="date_appointed" name="entry.1020509965" 
+                       placeholder="ເຊັ່ນ: 25/09/2025 ຫລື ເລກທີເອກະສານ" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="participants">ລາຍຊື່ຜູ້ເຂົ້າຮ່ວມ ຫລື ຖືກແຕ່ງຕັ້ງ (ສາມາດບອກເປັນຊື່ ຫລື ເປັນກຸ່ມ)</label>
+                <input type="text" class="form-control" id="participants" name="entry.60034460" 
+                       placeholder="ເຊັ່ນ: ສຫ. ປະກາສິດ ພອນແກ້ວ ຫລື ກຸ່ມພະນັກງານ" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="participant_count">ຈຳນວນຜູ້ເຂົ້າຮ່ວມ</label>
+                <input type="number" class="form-control" id="participant_count" name="entry.1848998787" 
+                       min="1" placeholder="ເຊັ່ນ: 1" required>
+            </div>
+
+            <button type="submit" class="submit-btn">ສົ່ງຂໍ້ມູນ</button>
+        </form>
+
+        <div class="loading" id="loading">
+            <div>ກຳລັງສົ່ງຂໍ້ມູນ...</div>
+        </div>
+
+        <div class="success-message" id="success-message">
+            ສົ່ງຂໍ້ມູນສໍາເລັດແລ້ວ! ຂອບໃຈທີ່ໃຊ້ບໍລິການ.
+        </div>
+
+        <div class="error-message" id="error-message">
+            ເກີດຂໍ້ຜິດພາດໃນການສົ່ງຂໍ້ມູນ. ກະລຸນາລອງໃໝ່ອີກຄັ້ງ.
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('activityForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const loading = document.getElementById('loading');
+            const successMessage = document.getElementById('success-message');
+            const errorMessage = document.getElementById('error-message');
+            const submitBtn = form.querySelector('.submit-btn');
+            
+            // Hide previous messages
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            
+            // Show loading
+            loading.style.display = 'block';
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'ກຳລັງສົ່ງ...';
+            
+            try {
+                const formData = new FormData(form);
+                
+                // Google Form submission URL
+                const googleFormUrl = 'https://docs.google.com/forms/d/e/1FAIpQLScoULH_QEujmp6vUNAUeJUmTWQHaSdHOM-FV45rb4V5UnPwOQ/formResponse';
+                
+                const response = await fetch(googleFormUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: formData
+                });
+                
+                // Since we're using no-cors mode, we can't check the actual response
+                // We'll assume success if no error is thrown
+                loading.style.display = 'none';
+                successMessage.style.display = 'block';
+                form.reset();
+                
+                // Scroll to success message
+                successMessage.scrollIntoView({ behavior: 'smooth' });
+                
+            } catch (error) {
+                console.error('Error submitting form:', error);
+                loading.style.display = 'none';
+                errorMessage.style.display = 'block';
+                
+                // Scroll to error message
+                errorMessage.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // Re-enable submit button
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'ສົ່ງຂໍ້ມູນ';
+        });
+
+        // Input validation for text and number fields
+        document.getElementById('date_appointed').addEventListener('input', function(e) {
+            // Allow text, numbers, forward slashes, hyphens, and spaces
+            const value = e.target.value;
+            const regex = /^[a-zA-Z0-9\s\/\-\u0E80-\u0EFF]*$/;
+            if (!regex.test(value)) {
+                e.target.value = value.slice(0, -1);
+            }
+        });
+
+        document.getElementById('participants').addEventListener('input', function(e) {
+            // Allow text, numbers, and common punctuation for names
+            const value = e.target.value;
+            const regex = /^[a-zA-Z0-9\s\.\,\-\u0E80-\u0EFF]*$/;
+            if (!regex.test(value)) {
+                e.target.value = value.slice(0, -1);
+            }
+        });
+
+        // Ensure participant count is positive integer only
+        document.getElementById('participant_count').addEventListener('input', function(e) {
+            if (e.target.value < 1) {
+                e.target.value = 1;
+            }
+        });
+    </script>
+</body>
+</html>
